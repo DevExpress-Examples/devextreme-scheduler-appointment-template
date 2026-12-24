@@ -2,7 +2,7 @@ import {
   useRef, useMemo, useCallback, type RefObject,
 } from 'react';
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 
 import Scheduler, { Resource, type SchedulerRef } from 'devextreme-react/scheduler';
 import { type ClickEvent } from 'devextreme/ui/button';

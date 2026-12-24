@@ -55,6 +55,7 @@
     text-align: left;
     padding: 0 0 5px 175px;
     margin: 0;
+    font-size: 28px;
 }
 
 .info {
@@ -104,8 +105,4 @@
 
 .training-background-2 {
   background-image: url("/images/icon-fitball.png");
-}
-
-.dx-theme-material .name h2 {
-    font-size: 28px;
 }
