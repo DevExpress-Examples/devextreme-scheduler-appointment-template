@@ -81,8 +81,4 @@ function markTraining(cellData: CellData): Record<string, boolean> {
 .training-background-2 {
   background-image: url('@/assets/images/icon-fitball.png');
 }
-
-.dx-theme-material .name h2 {
-  font-size: 28px;
-}
 </style>

@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import { DxScheduler, DxResource } from 'devextreme-vue/scheduler';
 import { employees, data, type Employee } from '@/data';
 import DataCell from '@/DataCell.vue';

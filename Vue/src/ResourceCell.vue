@@ -59,6 +59,7 @@ defineProps<{
   text-align: left;
   padding: 0 0 5px 175px;
   margin: 0;
+  font-size: 28px;
 }
 
 .info {
