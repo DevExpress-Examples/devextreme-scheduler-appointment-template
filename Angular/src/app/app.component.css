@@ -35,6 +35,7 @@
   text-align: left;
   padding: 0 0 5px 175px;
   margin: 0;
+  font-size: 28px;
 }
 
 ::ng-deep .info {
@@ -78,8 +79,4 @@
 
 ::ng-deep .training-background-2 {
   background-image: url("../assets/images/icon-fitball.png");
-}
-
-::ng-deep .dx-theme-material .name h2 {
-  font-size: 28px;
 }

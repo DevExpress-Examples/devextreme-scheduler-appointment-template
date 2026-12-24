@@ -1,6 +1,5 @@
 import {
-  Component, Input, Output, EventEmitter,
-  ChangeDetectionStrategy
+  Component, Input, Output, EventEmitter
 } from '@angular/core';
 import { ClickEvent } from 'devextreme/ui/button';
 import { Appointment } from 'devextreme/ui/scheduler';
@@ -8,7 +7,6 @@ import { Appointment } from 'devextreme/ui/scheduler';
 @Component({
   selector: 'Tooltip',
   templateUrl: './tooltip.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class TooltipComponent {
