@@ -1,13 +1,14 @@
 import {
   Component, Input, Output, EventEmitter
 } from '@angular/core';
+import { DxButtonModule } from 'devextreme-angular';
 import { ClickEvent } from 'devextreme/ui/button';
 import { Appointment } from 'devextreme/ui/scheduler';
 
 @Component({
   selector: 'Tooltip',
   templateUrl: './tooltip.component.html',
-  standalone: false,
+  imports: [DxButtonModule],
 })
 export class TooltipComponent {
   @Input() appointmentData!: Appointment;

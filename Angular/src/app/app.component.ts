@@ -1,21 +1,25 @@
-import { Component, ViewChild } from '@angular/core';
-import { DxSchedulerComponent } from 'devextreme-angular';
+import { Component, inject, viewChild } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { DxSchedulerComponent, DxSchedulerModule } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 
 import { ClickEvent } from 'devextreme/ui/button';
 import { Appointment } from 'devextreme/ui/scheduler';
 import { Service } from './app.service';
+import { ApplyPipe } from './pipes';
+import { TooltipComponent } from './tooltip/tooltip.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css'],
   providers: [Service],
-  standalone: false,
+  imports: [DxSchedulerModule, NgClass, ApplyPipe, TooltipComponent],
 })
 export class AppComponent {
-  @ViewChild('targetScheduler', { static: true })
-    scheduler!: DxSchedulerComponent;
+  readonly scheduler = viewChild.required<DxSchedulerComponent>('targetScheduler');
+
+  private readonly service = inject(Service);
 
   dataSource = new DataSource({
     store: this.service.getData(),
@@ -25,18 +29,15 @@ export class AppComponent {
 
   resourcesDataSource = this.service.getEmployees();
 
-  constructor(private readonly service: Service) {
-  }
-
   onDeleteButtonClick = (e: ClickEvent, appointmentData: Appointment): void => {
-    const schedulerInstance = this.scheduler.instance;
+    const schedulerInstance = this.scheduler().instance;
     schedulerInstance.deleteAppointment(appointmentData);
     e.event?.stopPropagation();
     schedulerInstance.hideAppointmentTooltip();
   };
 
   isDeleteButtonExist = ({ appointmentData }: { appointmentData: Appointment }): boolean => {
-    const schedulerInstance = this.scheduler.instance;
+    const schedulerInstance = this.scheduler().instance;
     const isAppointmentDisabled = appointmentData.disabled;
     const isDeleteAllowed = (schedulerInstance.option('editing') && schedulerInstance.option('editing.allowDeleting') === true)
           || schedulerInstance.option('editing') === true;
